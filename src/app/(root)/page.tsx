@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -34,6 +34,10 @@ const Home = () => {
 	const handleChange2 = (event: React.ChangeEvent<HTMLInputElement>) => {
 		setValue((event.target as HTMLInputElement).value);
 	};
+
+	useEffect(() => {
+		console.log(value1);
+	}, [value1]);
 	return (
 		<main>
 			<div className="container">
