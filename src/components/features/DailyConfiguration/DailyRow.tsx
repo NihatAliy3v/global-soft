@@ -12,10 +12,13 @@ interface DailyRowProps {
 	travelDate: Dayjs;
 	control: Control<any>;
 	errors: FieldErrors<any>;
-	availableHotels: typeof hotels[keyof typeof hotels];
+	availableHotels: (typeof hotels)[keyof typeof hotels];
 	showMeals: boolean;
 	destinationCountry: string;
-	onMealChange: (index: number, mealType: "lunch" | "dinner") => (value: any) => void;
+	onMealChange: (
+		index: number,
+		mealType: "lunch" | "dinner"
+	) => (value: any) => void;
 }
 
 const DailyRow = ({

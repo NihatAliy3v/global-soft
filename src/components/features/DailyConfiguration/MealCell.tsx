@@ -10,7 +10,10 @@ interface MealCellProps {
 	errors: FieldErrors<any>;
 	disabled: boolean;
 	destinationCountry: string;
-	onMealChange: (index: number, mealType: "lunch" | "dinner") => (value: any) => void;
+	onMealChange: (
+		index: number,
+		mealType: "lunch" | "dinner"
+	) => (value: any) => void;
 }
 
 const MealCell = ({

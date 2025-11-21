@@ -11,3 +11,4 @@ export const dailyConfigurationSchema = z.object({
 	),
 });
 
+export type DailyConfigurationType = z.infer<typeof dailyConfigurationSchema>;

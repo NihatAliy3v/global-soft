@@ -2,40 +2,36 @@ import React, { useEffect, useMemo } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import {
-	Button,
-	Stack,
-} from "@mui/material";
+import { Button, Stack } from "@mui/material";
 
 import dayjs from "dayjs";
 import { hotels } from "@/src/data/hotels";
 import { countries } from "@/src/data/countries";
-import { dailyConfigurationSchema } from "@/src/schemas/dailyConfigurationSchema";
+import {
+	dailyConfigurationSchema,
+	DailyConfigurationType,
+} from "@/src/schemas/dailyConfigurationSchema";
+import { useConfiguration } from "@/src/context/ConfigurationContext";
 import DailyTable from "./DailyTable";
 
 interface DailyConfigurationProps {
-	formData: {
-		citizenship: number;
-		destination: number;
-		boardType: string;
-		travelDate: any;
-		numberOfDays: number;
-	};
-	setFormData: (data: any) => void;
 	setCurrentStep: (step: number) => void;
 }
 
-const DailyConfiguration = ({
-	formData,
-	setFormData,
-	setCurrentStep,
-}: DailyConfigurationProps) => {
-	const { control, handleSubmit, resetField, formState: { errors } } = useForm({
-		resolver: zodResolver(dailyConfigurationSchema),
+const DailyConfiguration = ({ setCurrentStep }: DailyConfigurationProps) => {
+	const { initialConfig, setDailyConfig } = useConfiguration();
+
+	const {
+		control,
+		handleSubmit,
+		resetField,
+		formState: { errors },
+	} = useForm({
+		resolver: zodResolver(dailyConfigurationSchema) as any,
 		defaultValues: {
-			days: Array.from({ length: formData.numberOfDays || 1 }).map(
+			days: Array.from({ length: initialConfig?.numberOfDays || 1 }).map(
 				(_, i) => ({
-					date: dayjs(formData.travelDate)
+					date: dayjs(initialConfig?.travelDate)
 						.add(i, "day")
 						.format("YYYY-MM-DD"),
 					hotel: "",
@@ -47,19 +43,25 @@ const DailyConfiguration = ({
 	});
 
 	const destinationCountry = useMemo(() => {
-		const country = countries.find((c) => c.id === formData.destination);
+		const country = countries.find(
+			(c) => c.id === initialConfig?.destination
+		);
 		return country?.name || "";
-	}, [formData.destination]);
+	}, [initialConfig?.destination]);
 
 	const availableHotels = useMemo(() => {
 		return hotels[destinationCountry as keyof typeof hotels] || [];
 	}, [destinationCountry]);
 
-	const showMeals = ["FB","HB"].includes(formData.boardType);
-	const showOneMeals = ["HB"].includes(formData.boardType);
+	const showMeals = initialConfig?.boardType
+		? ["FB", "HB"].includes(initialConfig.boardType)
+		: false;
+	const showOneMeals = initialConfig?.boardType
+		? ["HB"].includes(initialConfig.boardType)
+		: false;
 
 	const onSubmit = (data: any) => {
-		setFormData({ ...formData, dailyData: data.days });
+		setDailyConfig(data as DailyConfigurationType);
 		setCurrentStep(2);
 	};
 
@@ -73,13 +75,13 @@ const DailyConfiguration = ({
 		};
 	};
 
-	const days = formData.numberOfDays || 1;
+	const days = initialConfig?.numberOfDays || 1;
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
 			<DailyTable
 				days={days}
-				travelDate={formData.travelDate}
+				travelDate={initialConfig?.travelDate}
 				control={control}
 				errors={errors}
 				availableHotels={availableHotels}

@@ -21,17 +21,24 @@ const DailySelection = ({
 	return (
 		<Card className="mb-4 shadow-md border border-gray-100 hover:shadow-lg transition">
 			<CardContent className="bg-gray-50">
-			<Box className="flex justify-between items-start mb-4 pb-3 border-b border-gray-200">
-				<Box className="flex items-center gap-2">
-					<Event className="text-gray-700" />
-					<Typography variant="h6" className="font-bold text-gray-800">
-						{dayjs(date).format("dddd, MMM DD, YYYY")}
+				<Box className="flex justify-between items-start mb-4 pb-3 border-b border-gray-200">
+					<Box className="flex items-center gap-2">
+						<Event className="text-gray-700" />
+						<Typography
+							variant="h6"
+							className="font-bold text-gray-800"
+						>
+							{dayjs(date).format("dddd, MMM DD, YYYY")}
+						</Typography>
+					</Box>
+					<Typography
+						variant="h6"
+						className="font-bold text-green-600"
+					>
+						${price}
 					</Typography>
-				</Box>
-				<Typography variant="h6" className="font-bold text-green-600">
-					${price}
-				</Typography>
-			</Box>				<Box className="space-y-2 text-sm">
+				</Box>{" "}
+				<Box className="space-y-2 text-sm">
 					{hotel && (
 						<Box className="flex items-center gap-2">
 							<Chip

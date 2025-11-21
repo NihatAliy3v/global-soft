@@ -4,7 +4,6 @@ import Home from "./page";
 const layout = () => {
 	return (
 		<>
-			header
 			<Home />
 		</>
 	);

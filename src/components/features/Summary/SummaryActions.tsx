@@ -39,8 +39,8 @@ const SummaryActions = ({
 
 	return (
 		<Box className="flex gap-3 justify-center mt-10 pt-6 border-t border-gray-200">
-			<Button 
-				variant="outlined" 
+			<Button
+				variant="outlined"
 				onClick={onBackClick}
 				size="large"
 				className="px-8 border-gray-300 text-gray-700 hover:bg-gray-50"
@@ -58,8 +58,8 @@ const SummaryActions = ({
 			>
 				Confirm Booking
 			</Button>
-			<Button 
-				variant="text" 
+			<Button
+				variant="text"
 				onClick={onStartOverClick}
 				size="large"
 				className="text-gray-500 hover:text-gray-700"

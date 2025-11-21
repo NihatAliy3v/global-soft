@@ -6,7 +6,11 @@ import Stack from "@mui/material/Stack";
 
 import dayjs, { Dayjs } from "dayjs";
 
-import { initialConfigurationSchema } from "@/src/schemas/initialConfigurationSchema";
+import {
+	initialConfigurationSchema,
+	InitialConfigurationType,
+} from "@/src/schemas/initialConfigurationSchema";
+import { useConfiguration } from "@/src/context/ConfigurationContext";
 import CitizenshipSelect from "./CitizenshipSelect";
 import DestinationSelect from "./DestinationSelect";
 import BoardTypeRadio from "./BoardTypeRadio";
@@ -14,42 +18,34 @@ import TravelDatePicker from "./TravelDatePicker";
 import NumberOfDaysInput from "./NumberOfDaysInput";
 
 interface InitialConfigurationProps {
-	formData: {
-		citizenship: number;
-		destination: number;
-		boardType: string;
-		travelDate: Dayjs | null;
-		numberOfDays: number;
-	};
-	setFormData: (data: any) => void;
 	setCurrentStep: (step: number) => void;
 }
 
 const InitialConfiguration = ({
-	formData,
-	setFormData,
 	setCurrentStep,
 }: InitialConfigurationProps) => {
+	const { initialConfig, setInitialConfig } = useConfiguration();
+
 	const {
 		control,
 		handleSubmit,
 		formState: { errors },
 	} = useForm({
-		resolver: zodResolver(initialConfigurationSchema),
+		resolver: zodResolver(initialConfigurationSchema) as any,
 		defaultValues: {
-			citizenship: formData.citizenship || 1,
-			destination: formData.destination || 1,
-			boardType: formData.boardType || "",
-			travelDate: formData.travelDate || dayjs(new Date()).startOf("day"),
-			numberOfDays: formData.numberOfDays || 0,
+			citizenship: initialConfig?.citizenship || 1,
+			destination: initialConfig?.destination || 1,
+			boardType: initialConfig?.boardType || "",
+			travelDate:
+				initialConfig?.travelDate || dayjs(new Date()).startOf("day"),
+			numberOfDays: initialConfig?.numberOfDays || 0,
 		},
 	});
 
 	const onSubmit = (data: any) => {
-		setFormData(data);
+		setInitialConfig(data as InitialConfigurationType);
 		setCurrentStep(1);
 	};
-
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>

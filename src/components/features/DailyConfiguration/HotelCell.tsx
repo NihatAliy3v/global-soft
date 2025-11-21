@@ -8,7 +8,7 @@ interface HotelCellProps {
 	control: Control<any>;
 	errors: FieldErrors<any>;
 	destinationCountry: string;
-	availableHotels: typeof hotels[keyof typeof hotels];
+	availableHotels: (typeof hotels)[keyof typeof hotels];
 }
 
 const HotelCell = ({
@@ -25,12 +25,7 @@ const HotelCell = ({
 				control={control}
 				render={({ field }) => (
 					<div>
-						<Select
-							{...field}
-							size="small"
-							fullWidth
-							displayEmpty
-						>
+						<Select {...field} size="small" fullWidth displayEmpty>
 							<MenuItem value="">Select Hotel</MenuItem>
 							{availableHotels.map((hotel) => (
 								<MenuItem key={hotel.id} value={hotel.id}>

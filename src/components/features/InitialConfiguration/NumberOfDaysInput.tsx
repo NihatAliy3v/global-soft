@@ -19,6 +19,7 @@ const NumberOfDaysInput = ({ control, errors }: NumberOfDaysInputProps) => {
 						{...field}
 						type="number"
 						size="small"
+						fullWidth
 						slotProps={{
 							htmlInput: { min: 1, max: 100 },
 						}}

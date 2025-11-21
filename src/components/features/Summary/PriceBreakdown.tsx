@@ -19,10 +19,14 @@ const PriceBreakdown = ({ daily, total }: PriceBreakdownProps) => {
 	return (
 		<Card className="mb-6 shadow-md border border-green-100 bg-green-50">
 			<CardContent className="p-6">
-			<Typography variant="h6" className="font-bold mb-6 text-gray-800 flex items-center gap-2">
-				<AttachMoney className="text-green-600" />
-				Price Breakdown
-			</Typography>				<Box className="space-y-2 mb-4">
+				<Typography
+					variant="h6"
+					className="font-bold mb-6 text-gray-800 flex items-center gap-2"
+				>
+					<AttachMoney className="text-gray-800" />
+					Price Breakdown
+				</Typography>{" "}
+				<Box className="space-y-2 mb-4">
 					{daily.map((day, index) => (
 						<Box
 							key={index}
@@ -38,9 +42,7 @@ const PriceBreakdown = ({ daily, total }: PriceBreakdownProps) => {
 						</Box>
 					))}
 				</Box>
-
 				<Divider className="my-6 bg-gray-300" />
-
 				<Box className="flex justify-between items-center bg-green-100 p-4 rounded-lg">
 					<Typography variant="h6" className="font-bold">
 						Total Amount

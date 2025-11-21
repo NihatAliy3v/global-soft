@@ -1,36 +1,25 @@
 import React, { useMemo } from "react";
-import {
-	Card,
-	CardContent,
-	Typography,
-	Box,
-} from "@mui/material";
+import { Card, CardContent, Typography, Box } from "@mui/material";
 import { countries, hotels, meals } from "@/src/data";
+import { useConfiguration } from "@/src/context/ConfigurationContext";
 import ConfigurationSection from "./ConfigurationSection";
 import DailySelection from "./DailySelection";
 import PriceBreakdown from "./PriceBreakdown";
 import SummaryActions from "./SummaryActions";
+
 interface SummaryProps {
-	formData: {
-		citizenship: number;
-		destination: number;
-		boardType: string;
-		travelDate: any;
-		numberOfDays: number;
-		dailyData?: Array<{
-			date: string;
-			hotel: number | string;
-			lunch: number | string;
-			dinner: number | string;
-		}>;
-	};
 	setCurrentStep: (step: number) => void;
 }
 
-const Summary = ({ formData, setCurrentStep }: SummaryProps) => {
+const Summary = ({ setCurrentStep }: SummaryProps) => {
+	const { initialConfig, dailyConfig } = useConfiguration();
+
 	const destinationCountry = useMemo(() => {
-		return countries.find((c) => c.id === formData.destination)?.name || "";
-	}, [formData.destination]);
+		return (
+			countries.find((c) => c.id === initialConfig?.destination)?.name ||
+			""
+		);
+	}, [initialConfig?.destination]);
 
 	const hotelMap = useMemo(() => {
 		const map = new Map();
@@ -51,9 +40,9 @@ const Summary = ({ formData, setCurrentStep }: SummaryProps) => {
 	}, [destinationCountry]);
 
 	const priceBreakdown = useMemo(() => {
-		if (!formData.dailyData) return { daily: [], total: 0 };
+		if (!dailyConfig?.days) return { daily: [], total: 0 };
 
-		const daily = formData.dailyData.map((day, index) => {
+		const daily = dailyConfig.days.map((day, index) => {
 			let dayPrice = 0;
 			const hotel = hotelMap.get(Number(day.hotel));
 			const lunch = mealMap.get(Number(day.lunch));
@@ -68,31 +57,38 @@ const Summary = ({ formData, setCurrentStep }: SummaryProps) => {
 
 		const total = daily.reduce((sum, d) => sum + d.price, 0);
 		return { daily, total };
-	}, [formData.dailyData, hotelMap, mealMap]);
+	}, [dailyConfig?.days, hotelMap, mealMap]);
+
+	if (!initialConfig) {
+		return <Typography>Loading...</Typography>;
+	}
 
 	return (
 		<Box className="w-full max-w-5xl px-4">
 			<Box className="mb-8 pb-6 border-b-2 border-blue-100">
-				<Typography variant="h4" className="font-bold text-gray-800 mb-2">
-					✓ Booking Summary
+				<Typography
+					variant="h4"
+					className="font-bold text-gray-800 mb-2"
+				>
+					Summary
 				</Typography>
 				<Typography variant="body2" className="text-gray-500">
-					Review your trip details before confirming
+					Review
 				</Typography>
 			</Box>
 
 			<Card className="mb-8 shadow-md border border-blue-50">
 				<CardContent>
 					<Typography variant="h6" className="font-bold mb-4">
-						Configuration
+						Initial Configuration
 					</Typography>
 
 					<ConfigurationSection
-						citizenship={formData.citizenship}
-						destination={formData.destination}
-						travelDate={formData.travelDate}
-						numberOfDays={formData.numberOfDays}
-						boardType={formData.boardType}
+						citizenship={initialConfig.citizenship}
+						destination={initialConfig.destination}
+						travelDate={initialConfig.travelDate}
+						numberOfDays={initialConfig.numberOfDays}
+						boardType={initialConfig.boardType}
 						destinationCountry={destinationCountry}
 					/>
 				</CardContent>
@@ -101,7 +97,7 @@ const Summary = ({ formData, setCurrentStep }: SummaryProps) => {
 			<Typography variant="h6" className="font-bold mb-4">
 				Daily Selections
 			</Typography>
-			{formData.dailyData?.map((day, index) => {
+			{dailyConfig?.days?.map((day, index) => {
 				const breakdownDay = priceBreakdown.daily[index];
 				return (
 					<DailySelection

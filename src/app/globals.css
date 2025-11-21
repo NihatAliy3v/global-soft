@@ -24,7 +24,6 @@ body {
 	color: var(--foreground);
 }
 
-.MuiDateRangeCalendar-root
-	> div:nth-child(1) {
+.MuiDateRangeCalendar-root > div:nth-child(1) {
 	display: none;
 }

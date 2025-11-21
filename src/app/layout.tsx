@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { ConfigurationProvider } from "../context/ConfigurationContext";
 
 const poppins = localFont({
 	src: [
@@ -110,7 +111,7 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body className={`${poppins?.className || ""} antialiased`}>
-				{children}
+				<ConfigurationProvider>{children}</ConfigurationProvider>
 			</body>
 		</html>
 	);
