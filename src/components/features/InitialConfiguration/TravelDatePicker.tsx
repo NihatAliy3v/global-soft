@@ -15,7 +15,6 @@ const TravelDatePicker = ({ control, errors }: TravelDatePickerProps) => {
 		<div className="flex-1">
 			<LocalizationProvider dateAdapter={AdapterDayjs}>
 				<label className="mb-2 text-sm block">Travel Date</label>
-
 				<Controller
 					name="travelDate"
 					control={control}
@@ -23,7 +22,7 @@ const TravelDatePicker = ({ control, errors }: TravelDatePickerProps) => {
 						<DatePicker
 							{...field}
 							slotProps={{
-								textField: { size: "small" },
+								textField: { size: "small", fullWidth: true },
 							}}
 						/>
 					)}

@@ -64,8 +64,8 @@ const Summary = ({ setCurrentStep }: SummaryProps) => {
 	}
 
 	return (
-		<Box className="w-full max-w-5xl px-4">
-			<Box className="mb-8 pb-6 border-b-2 border-blue-100">
+		<Box className="w-full max-w-5xl mx-auto px-4 sm:px-6">
+			<Box className="mb-6 sm:mb-8 pb-4 sm:pb-6 border-b-2 border-blue-100">
 				<Typography
 					variant="h4"
 					className="font-bold text-gray-800 mb-2"
@@ -73,12 +73,12 @@ const Summary = ({ setCurrentStep }: SummaryProps) => {
 					Summary
 				</Typography>
 				<Typography variant="body2" className="text-gray-500">
-					Review
+					Review your booking details
 				</Typography>
 			</Box>
 
-			<Card className="mb-8 shadow-md border border-blue-50">
-				<CardContent>
+			<Card className="mb-6 sm:mb-8 shadow-md border border-blue-50">
+				<CardContent className="p-4 sm:p-6">
 					<Typography variant="h6" className="font-bold mb-4">
 						Initial Configuration
 					</Typography>

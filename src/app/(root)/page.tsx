@@ -30,9 +30,9 @@ const Home = () => {
 
 	return (
 		<main>
-			<div className="container p-10">
+			<div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
 				<BookingStepper currentStep={currentStep} />
-				<div className="flex justify-center mt-8">{renderStep()}</div>
+				<div className="flex justify-center mt-6 sm:mt-8 md:mt-10">{renderStep()}</div>
 			</div>
 		</main>
 	);

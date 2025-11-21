@@ -79,30 +79,38 @@ const DailyConfiguration = ({ setCurrentStep }: DailyConfigurationProps) => {
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
-			<DailyTable
-				days={days}
-				travelDate={initialConfig?.travelDate}
-				control={control}
-				errors={errors}
-				availableHotels={availableHotels}
-				showMeals={showMeals}
-				destinationCountry={destinationCountry}
-				onMealChange={handleMealChange}
-			/>
+			<div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
+				<DailyTable
+					days={days}
+					travelDate={initialConfig?.travelDate}
+					control={control}
+					errors={errors}
+					availableHotels={availableHotels}
+					showMeals={showMeals}
+					destinationCountry={destinationCountry}
+					onMealChange={handleMealChange}
+				/>
 
-			<div className="mt-8 flex gap-4">
-				<Stack direction="row" spacing={2}>
-					<Button
-						type="button"
-						variant="outlined"
-						onClick={() => setCurrentStep(0)}
-					>
-						Back
-					</Button>
-					<Button type="submit" variant="contained" color="primary">
-						Summary
-					</Button>
-				</Stack>
+				<div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4">
+					<Stack direction="row" spacing={2} className="w-full sm:w-auto">
+						<Button
+							type="button"
+							variant="outlined"
+							onClick={() => setCurrentStep(0)}
+							className="flex-1 sm:flex-none"
+						>
+							Back
+						</Button>
+						<Button 
+							type="submit" 
+							variant="contained" 
+							color="primary"
+							className="flex-1 sm:flex-none"
+						>
+							Summary
+						</Button>
+					</Stack>
+				</div>
 			</div>
 		</form>
 	);

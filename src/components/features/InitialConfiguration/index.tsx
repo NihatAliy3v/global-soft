@@ -49,24 +49,29 @@ const InitialConfiguration = ({
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
-			<div>
-				<div className="flex flex-col gap-6">
+			<div className="w-full max-w-2xl mx-auto px-4 sm:px-6">
+				<div className="flex flex-col gap-4 sm:gap-6">
 					<CitizenshipSelect control={control} errors={errors} />
 					<DestinationSelect control={control} errors={errors} />
 					<BoardTypeRadio control={control} errors={errors} />
 
-					<div className="w-[500px] flex gap-2">
-						<TravelDatePicker control={control} errors={errors} />
-						<NumberOfDaysInput control={control} errors={errors} />
+					<div className="flex flex-col sm:flex-row gap-4 sm:gap-2">
+						<div className="flex-1">
+							<TravelDatePicker control={control} errors={errors} />
+						</div>
+						<div className="flex-1">
+							<NumberOfDaysInput control={control} errors={errors} />
+						</div>
 					</div>
 				</div>
 
-				<div className="mt-8">
+				<div className="mt-6 sm:mt-8">
 					<Stack direction="row" spacing={2}>
 						<Button
 							type="submit"
 							variant="contained"
 							color="primary"
+							className="w-full sm:w-auto"
 						>
 							Daily Configuration
 						</Button>
